@@ -1,0 +1,9 @@
+export { GradientBackground } from "./gradient-background";
+export { ToolCard } from "./tool-card";
+export { NavBar } from "./nav-bar";
+export { HeroSection } from "./hero-section";
+export { ToolShowcase } from "./tool-showcase";
+export { FeatureSection } from "./feature-section";
+export { TrustBadges } from "./trust-badges";
+export { FinalCTA } from "./final-cta";
+export { Footer } from "./footer";

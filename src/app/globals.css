@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
 :root {
+  /* Notion-Inspired Color Palette */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #191919;
+  --text-secondary: #37352f;
+  --text-muted: #787774;
+
+  /* Borders & Hover */
+  --border: rgba(55, 53, 47, 0.09);
+  --border-hover: rgba(55, 53, 47, 0.16);
+  --hover-bg: rgba(55, 53, 47, 0.04);
+
+  /* Accent (kept minimal) */
+  --accent: #37352f;
+
+  /* Icon backgrounds */
+  --icon-bg: #f7f6f3;
+  --icon-bg-hover: #efeeeb;
 }
 
 @theme inline {
@@ -12,15 +27,244 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   AWARD-WINNING DESIGN UTILITIES
+   ======================================== */
+
+/* Clean Background (Notion-style) */
+.gradient-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--background);
+}
+
+/* Clean Card (Notion-style) */
+.glass-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.glass-card:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-hover);
+}
+
+/* Primary Button (Notion-style black) */
+.gradient-button {
+  background: var(--foreground);
+  color: white;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.gradient-button:hover {
+  background: var(--text-secondary);
+}
+
+.gradient-button:active {
+  transform: scale(0.98);
+}
+
+/* Badge (Notion-style) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--icon-bg);
+  color: var(--text-secondary);
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for interactive elements */
+a, button {
+  transition: all 0.2s ease;
+}
+
+/* ========================================
+   SCROLL-TRIGGERED ANIMATIONS
+   ======================================== */
+
+/* Fade up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+/* Stagger delays for sequential animations */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Elements waiting to animate should be invisible */
+[class*="animate-"]:not(.animate-bounce-gentle) {
+  opacity: 0;
+}
+
+/* Gentle bounce for scroll indicator */
+@keyframes bounceGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 2s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* ========================================
+   NOTION-STYLE COMPONENTS
+   ======================================== */
+
+/* Enhanced card with subtle hover */
+.glass-card-enhanced {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.glass-card-enhanced:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-hover);
+}
+
+/* Sticky navigation */
+.nav-glass {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Icon container (Notion-style light gray) */
+.icon-gradient-bg {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon-bg);
+  transition: all 0.15s ease;
+}
+
+.group:hover .icon-gradient-bg {
+  background: var(--icon-bg-hover);
+}
+
+/* Secondary button style */
+.button-secondary {
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-hover);
+}
+
+/* Feature visual placeholder */
+.feature-visual {
+  background: var(--icon-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Trust badge styling */
+.trust-badge {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.trust-badge:hover {
+  background: var(--hover-bg);
 }
