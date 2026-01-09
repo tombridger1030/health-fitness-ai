@@ -57,6 +57,19 @@ const CONDITION_QUERY_TEMPLATES: Record<ConditionName, string[]> = {
     "sensitive skin treatment dermatology",
     "skin barrier dysfunction therapy",
   ],
+  // Glass skin metrics
+  luminosity: [
+    "skin radiance brightening ingredients evidence",
+    "vitamin C skin luminosity clinical",
+  ],
+  texture: [
+    "skin texture improvement retinoid evidence",
+    "pore refinement smoothness treatment",
+  ],
+  hydration: [
+    "skin hydration hyaluronic acid clinical",
+    "moisture barrier ceramide evidence",
+  ],
 };
 
 // Severity modifiers to add to queries

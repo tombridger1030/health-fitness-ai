@@ -33,6 +33,10 @@ const CONDITION_DISPLAY_NAMES: Record<ConditionName, string> = {
   oiliness: "Oily Skin",
   dryness: "Dry Skin",
   sensitivity: "Sensitive Skin",
+  // Glass skin metrics
+  luminosity: "Luminosity / Radiance",
+  texture: "Skin Texture",
+  hydration: "Hydration",
 };
 
 const CONDITION_INSTRUCTIONS: Partial<Record<ConditionName, string>> = {

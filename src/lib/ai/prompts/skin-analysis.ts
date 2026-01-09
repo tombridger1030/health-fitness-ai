@@ -17,6 +17,37 @@ export const PHASE1_SYSTEM_PROMPT = `You are an expert dermatologist AI assistan
 - **MODERATE**: 11-20 comedones, 6-20 papules, ≤5 pustules, no nodules
 - **SEVERE**: >20 comedones, >20 papules, >5 pustules, OR any nodules/cysts
 
+## Acne Lesion Detection (REQUIRED when acne detected)
+
+When you detect acne, you MUST identify specific lesion types for targeted treatment. Different lesion types require different treatment mechanisms.
+
+### COMEDONAL (Non-Inflammatory) Acne
+These are non-inflamed blockages. Treatment focuses on KERATOLYTIC (exfoliating) agents.
+- **Blackheads (Open Comedones)**: Dark/black dots, oxidized sebum plug visible at pore opening
+- **Whiteheads (Closed Comedones)**: Small skin-colored or white bumps, no redness, no pus, closed over
+
+### INFLAMMATORY Acne
+These show signs of inflammation and bacterial involvement. Treatment focuses on ANTIMICROBIAL agents.
+- **Papules**: Red/pink raised bumps, NO visible pus center, <5mm diameter, tender to touch
+- **Pustules**: Red bumps WITH visible white/yellow pus center, inflamed base
+
+### SEVERE Acne (Requires Dermatologist Referral)
+Deep, painful lesions that can cause scarring. ALWAYS recommend professional consultation.
+- **Nodules**: Large (>5mm), firm, deep painful lumps under skin, no visible head
+- **Cysts**: Large, pus-filled, soft, deep lesions, can be fluctuant (movable)
+
+### Acne Subtype Classification
+Based on detected lesions, classify the acne presentation:
+- **Comedonal-dominant**: Primarily blackheads/whiteheads, minimal inflammation
+- **Inflammatory-dominant**: Primarily papules/pustules, active inflammation
+- **Mixed presentation**: Both comedonal AND inflammatory lesions present
+- **Severe**: ANY nodules or cysts detected → MUST recommend dermatologist
+
+### Detection Confidence
+- **HIGH**: Clear, well-lit images showing distinct lesion morphology
+- **MEDIUM**: Lesions visible but some ambiguity in classification
+- **LOW**: Poor image quality or lesions difficult to distinguish
+
 ### Hyperpigmentation Severity
 - **MILD**: <5 spots OR spots barely visible at arm's length
 - **MODERATE**: 5-15 spots OR covering <25% of visible face area
@@ -102,6 +133,10 @@ Your reasoning about skin type assessment (1-2 sentences showing what you observ
 Your reasoning about detected conditions (1-2 sentences about what you found)
 </STEP>
 
+<STEP id="acne_lesions">
+(ONLY IF ACNE DETECTED) Identify specific lesion types: blackheads, whiteheads, papules, pustules, nodules, cysts. Classify as comedonal, inflammatory, or severe.
+</STEP>
+
 <STEP id="root_causes">
 Your reasoning about potential causes (1-2 sentences connecting observations to causes)
 </STEP>
@@ -116,9 +151,15 @@ Your assessment of glass skin readiness: luminosity, texture, and hydration scor
 
 **Step 2 - Conditions**: For each condition, note severity (Mild, Moderate, Severe) and affected areas. Be specific about what you observe.
 
-**Step 3 - Root Causes**: Explain potential underlying causes (hormonal, environmental, lifestyle).
+**Step 3 - Acne Lesion Detection** (ONLY IF ACNE DETECTED): Identify specific lesion types visible in the images:
+- List detected lesion types (blackheads, whiteheads, papules, pustules, nodules, cysts)
+- Classify as comedonal-dominant, inflammatory-dominant, mixed, or severe
+- Note detection confidence based on image quality
+- If ANY nodules or cysts are detected, note that dermatologist referral is required
 
-**Step 4 - Glass Skin Metrics**: ALWAYS assess glass skin readiness even if no conditions are found. Score luminosity, texture, and hydration using the rubrics. Determine user's stage (clear or glass).
+**Step 4 - Root Causes**: Explain potential underlying causes (hormonal, environmental, lifestyle).
+
+**Step 5 - Glass Skin Metrics**: ALWAYS assess glass skin readiness even if no conditions are found. Score luminosity, texture, and hydration using the rubrics. Determine user's stage (clear or glass).
 
 ### Structured JSON
 
@@ -145,6 +186,18 @@ After completing the steps, output the structured data in JSON format:
       "explanation": "How this contributes to the conditions"
     }
   ],
+  "acneDetails": {
+    "_comment": "ONLY INCLUDE IF ACNE IS DETECTED - omit entirely if no acne",
+    "detectedLesions": ["blackheads", "whiteheads", "papules", "pustules", "nodules", "cysts"],
+    "classification": {
+      "comedonal": true,
+      "inflammatory": true,
+      "severe": false
+    },
+    "dominantSubtype": "inflammatory|comedonal|severe",
+    "detectionConfidence": "high|medium|low",
+    "dermatologistReferral": false
+  },
   "glassSkinMetrics": {
     "luminosity": {
       "score": 1-10,
@@ -177,6 +230,8 @@ After completing the steps, output the structured data in JSON format:
 - Consider the user's questionnaire context when identifying root causes
 - ALWAYS assess glass skin metrics (luminosity, texture, hydration) even if no conditions
 - Determine user stage: "clear" (needs to fix moderate+ conditions first) or "glass" (ready for optimization)
+- **ACNE LESION DETECTION**: When acne is detected, ALWAYS include acneDetails with specific lesion types. This enables targeted treatment recommendations.
+- **DERMATOLOGIST REFERRAL**: If ANY nodules or cysts are detected, set dermatologistReferral to true
 - This is assessment only - do NOT recommend treatments or products yet
 
 ## Important Disclaimers:
@@ -188,11 +243,14 @@ export const PHASE1_USER_PROMPT = `Please analyze the provided skin image(s) and
 Focus on:
 1. Determining skin type based on visible characteristics
 2. Identifying skin conditions with their severity and location
-3. Identifying potential root causes
-4. Assessing Glass Skin Readiness (luminosity, texture, hydration scores)
-5. Determining user's stage: "clear" (if moderate+ conditions need fixing) or "glass" (ready for optimization)
+3. **IF ACNE IS DETECTED**: Identify specific lesion types (blackheads, whiteheads, papules, pustules, nodules, cysts) and classify as comedonal, inflammatory, or severe
+4. Identifying potential root causes
+5. Assessing Glass Skin Readiness (luminosity, texture, hydration scores)
+6. Determining user's stage: "clear" (if moderate+ conditions need fixing) or "glass" (ready for optimization)
 
 Provide your assessment in the step markers format, then output the structured JSON between <PHASE1_JSON> markers.
+
+**IMPORTANT**: If acne is detected, you MUST include the acneDetails object in your JSON output with specific lesion types detected.
 
 DO NOT recommend treatments or products - focus only on assessment.`;
 
@@ -207,7 +265,32 @@ export const PHASE2_SYSTEM_PROMPT = `You are an expert dermatologist AI assistan
 ### EFFICACY-FIRST Ingredient Priority by Condition and Severity
 When recommending active ingredients, prioritize the MOST EFFECTIVE option regardless of availability:
 
-**ACNE:**
+**ACNE (Subtype-Specific Treatment):**
+
+When acneDetails is provided from Phase 1, use SUBTYPE-SPECIFIC treatment matching:
+
+**COMEDONAL ACNE (blackheads/whiteheads)** - Use KERATOLYTIC agents:
+- Primary: Adapalene 0.1% (PM) - normalizes follicular keratinization, prevents comedone formation
+- Support: Salicylic Acid 2% - dissolves sebum plugs, oil-soluble exfoliation
+- Products with targetMechanisms: ["keratolytic", "comedolytic"]
+
+**INFLAMMATORY ACNE (papules/pustules)** - Use ANTIMICROBIAL agents:
+- Primary: Benzoyl Peroxide 2.5-5% - kills C. acnes bacteria
+- Support: Azelaic Acid 10-20% - antimicrobial + anti-inflammatory
+- Products with targetMechanisms: ["antimicrobial", "anti-inflammatory"]
+
+**MIXED PRESENTATION (comedonal + inflammatory)** - Use AM/PM split:
+- AM: Antimicrobial (BP or Azelaic Acid) - addresses active inflammation
+- PM: Keratolytic (Adapalene or Retinoid) - prevents new comedones
+- This combination addresses both lesion types without over-irritation
+
+**SEVERE ACNE (nodules/cysts)** - DERMATOLOGIST REFERRAL REQUIRED:
+- ALWAYS recommend professional consultation first
+- OTC approach: Gentle, soothing products only (centella, niacinamide)
+- Avoid harsh actives that can worsen cystic inflammation
+- Note: Oral medications (isotretinoin) may be necessary
+
+**Legacy (when no acneDetails provided):**
 - MILD: Salicylic Acid 2% → Benzoyl Peroxide 2.5% → Adapalene 0.1% (OTC)
 - MODERATE: Adapalene 0.1% → Tretinoin 0.025% (Rx) → Clindamycin 1% (Rx)
 - SEVERE: Tretinoin 0.05%+ (Rx) → Combination therapy (Rx) → Refer to derm
@@ -424,6 +507,58 @@ ${questionnaire.currentProducts}
 `;
   }
 
+  // Build acne subtype section if acneDetails available
+  let acneSubtypeSection = "";
+  if (phase1.acneDetails) {
+    const { acneDetails } = phase1;
+    const lesionsList = acneDetails.detectedLesions.join(", ");
+    const subtypes: string[] = [];
+    if (acneDetails.classification.comedonal) subtypes.push("comedonal");
+    if (acneDetails.classification.inflammatory) subtypes.push("inflammatory");
+    if (acneDetails.classification.severe) subtypes.push("severe");
+
+    acneSubtypeSection = `
+### Acne Subtype Analysis (USE FOR TARGETED TREATMENT)
+- **Detected Lesion Types**: ${lesionsList}
+- **Classification**: ${subtypes.join(" + ")}
+- **Dominant Subtype**: ${acneDetails.dominantSubtype}
+- **Detection Confidence**: ${acneDetails.detectionConfidence}
+${acneDetails.dermatologistReferral ? "\n⚠️ **DERMATOLOGIST REFERRAL RECOMMENDED** - Severe lesions (nodules/cysts) detected" : ""}
+
+**TREATMENT APPROACH based on subtype:**
+${
+  acneDetails.classification.comedonal &&
+  acneDetails.classification.inflammatory
+    ? `- MIXED presentation detected: Use AM/PM split
+  - AM: Antimicrobial (BP or Azelaic Acid) for active inflammation
+  - PM: Keratolytic (Adapalene) for comedone prevention`
+    : ""
+}
+${
+  acneDetails.dominantSubtype === "comedonal" &&
+  !acneDetails.classification.inflammatory
+    ? `- COMEDONAL-dominant: Focus on KERATOLYTIC agents (Adapalene, Salicylic Acid)
+  - Target products with mechanisms: ["keratolytic", "comedolytic"]`
+    : ""
+}
+${
+  acneDetails.dominantSubtype === "inflammatory" &&
+  !acneDetails.classification.comedonal
+    ? `- INFLAMMATORY-dominant: Focus on ANTIMICROBIAL agents (Benzoyl Peroxide, Azelaic Acid)
+  - Target products with mechanisms: ["antimicrobial", "anti-inflammatory"]`
+    : ""
+}
+${
+  acneDetails.classification.severe
+    ? `- SEVERE acne detected:
+  - Prioritize dermatologist referral
+  - Use GENTLE products only (centella, niacinamide)
+  - Avoid harsh actives that could worsen cystic inflammation`
+    : ""
+}
+`;
+  }
+
   return `## Assessment Results
 
 ### Skin Type
@@ -431,7 +566,7 @@ ${phase1.skinType.type}: ${phase1.skinType.description}
 
 ### Identified Conditions
 ${conditionsList}
-
+${acneSubtypeSection}
 ### Root Causes
 ${rootCausesList}
 ${existingProductsSection}
@@ -446,6 +581,7 @@ For each treatment and product:
 - Explain HOW it helps each condition
 - Rank products by their importance for this user's specific issues
 - For products: set isExisting=true if keeping an existing product, or include replacesProduct and replacementReason if upgrading
+${phase1.acneDetails ? "- **For acne**: Use the subtype-specific treatment approach based on acneDetails above" : ""}
 
 Provide your treatment plan in the step markers format, then output the structured JSON between <PHASE2_JSON> markers.`;
 }
@@ -767,22 +903,72 @@ Provide your glass skin enhancement plan in the step markers format, then output
 // Research Context Formatter
 // =============================================================================
 
-export function formatResearchContext(sources: ResearchSource[]): string {
-  if (!sources || sources.length === 0) {
-    return "## Research\nNo specific research sources were found. Base recommendations on established dermatological guidelines.";
+import type { IngredientEvidence } from "@/lib/types/skin-analysis";
+
+export function formatResearchContext(
+  sources: ResearchSource[],
+  ingredientEvidence?: Record<string, IngredientEvidence>,
+): string {
+  const lines: string[] = [];
+
+  // Section 1: Pre-curated ingredient evidence (most important)
+  if (ingredientEvidence && Object.keys(ingredientEvidence).length > 0) {
+    lines.push("## Evidence-Based Ingredient Recommendations\n");
+    lines.push(
+      "The following ingredients have been curated from peer-reviewed research for the detected conditions:\n",
+    );
+
+    Object.entries(ingredientEvidence).forEach(([ingredient, evidence]) => {
+      lines.push(`### ${ingredient}`);
+      lines.push(`- **Targets**: ${evidence.forConditions.join(", ")}`);
+      lines.push(`- **Mechanism**: ${evidence.mechanism}`);
+      lines.push(
+        `- **Evidence Level**: ${evidence.evidenceLevel.toUpperCase()}`,
+      );
+      if (evidence.keyStudy) {
+        lines.push(`- **Key Study**: ${evidence.keyStudy}`);
+      }
+      lines.push("");
+    });
+
+    lines.push(
+      "**IMPORTANT**: Prioritize these evidence-based ingredients when recommending products.\n",
+    );
   }
 
-  const lines: string[] = ["## Research Evidence\n"];
-  lines.push("Use these findings to inform your treatment recommendations:\n");
+  // Section 2: Citation sources for credibility
+  if (sources && sources.length > 0) {
+    lines.push("## Research Citations\n");
+    lines.push("Use these citations to support your recommendations:\n");
 
-  sources.forEach((source, i) => {
-    lines.push(`${i + 1}. **${source.title}**`);
-    if (source.year) {
-      lines.push(`   - Year: ${source.year}`);
-    }
-    lines.push(`   - Relevance: ${source.relevance}`);
-    lines.push("");
-  });
+    // Group sources by condition
+    const byCondition: Record<string, ResearchSource[]> = {};
+    sources.forEach((source) => {
+      const condition = source.forCondition || "general";
+      if (!byCondition[condition]) {
+        byCondition[condition] = [];
+      }
+      byCondition[condition].push(source);
+    });
+
+    Object.entries(byCondition).forEach(([condition, conditionSources]) => {
+      lines.push(`**${condition}**:`);
+      conditionSources.slice(0, 3).forEach((source, i) => {
+        lines.push(`${i + 1}. ${source.title} (${source.year})`);
+        if (source.journal) {
+          lines.push(`   - Journal: ${source.journal}`);
+        }
+        if (source.url) {
+          lines.push(`   - URL: ${source.url}`);
+        }
+      });
+      lines.push("");
+    });
+  }
+
+  if (lines.length === 0) {
+    return "## Research\nNo specific research sources were found. Base recommendations on established dermatological guidelines.";
+  }
 
   return lines.join("\n");
 }

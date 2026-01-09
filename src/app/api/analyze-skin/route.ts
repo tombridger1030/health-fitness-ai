@@ -117,7 +117,7 @@ interface Phase2RequestBody {
       {
         forConditions: string[];
         mechanism: string;
-        evidenceLevel: string;
+        evidenceLevel: "strong" | "moderate" | "emerging";
         keyStudy?: string;
       }
     >;
@@ -237,28 +237,11 @@ async function handlePhase2(req: Request) {
     return new Response("No phase1 results provided", { status: 400 });
   }
 
-  // Format research context for the prompt
-  const researchContext = formatResearchContext(research?.sources || []);
-
-  // Add ingredient evidence to context if available
-  let ingredientContext = "";
-  if (
-    research?.ingredientEvidence &&
-    Object.keys(research.ingredientEvidence).length > 0
-  ) {
-    ingredientContext = "\n\n## Ingredient Evidence\n";
-    for (const [ingredient, evidence] of Object.entries(
-      research.ingredientEvidence,
-    )) {
-      ingredientContext += `\n**${ingredient}**\n`;
-      ingredientContext += `- For: ${evidence.forConditions.join(", ")}\n`;
-      ingredientContext += `- Mechanism: ${evidence.mechanism}\n`;
-      ingredientContext += `- Evidence: ${evidence.evidenceLevel}\n`;
-      if (evidence.keyStudy) {
-        ingredientContext += `- Key study: ${evidence.keyStudy}\n`;
-      }
-    }
-  }
+  // Format research context with ingredient evidence for the prompt
+  const researchContext = formatResearchContext(
+    research?.sources || [],
+    research?.ingredientEvidence,
+  );
 
   // Add product preferences context (retailer, currency, gender)
   let productPreferencesContext = "";
@@ -271,7 +254,7 @@ async function handlePhase2(req: Request) {
   // Build the Phase 2 user prompt with existing products context
   const userPrompt = buildPhase2UserPrompt(
     phase1,
-    researchContext + ingredientContext + productPreferencesContext,
+    researchContext + productPreferencesContext,
     questionnaire,
   );
 

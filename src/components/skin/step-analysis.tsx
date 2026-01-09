@@ -70,9 +70,6 @@ export function StepAnalysis({
   const [researchProgress, setResearchProgress] = React.useState<
     ResearchProgress[]
   >([]);
-  const [currentSearchQuery, setCurrentSearchQuery] = React.useState<
-    string | null
-  >(null);
   const [phase2Text, setPhase2Text] = React.useState("");
   const [phase2Result, setPhase2Result] = React.useState<Phase2Result | null>(
     null,
@@ -81,12 +78,41 @@ export function StepAnalysis({
   const [error, setError] = React.useState<string | null>(null);
   const hasStarted = React.useRef(false);
 
+  // ETA countdown state
+  const [startTime, setStartTime] = React.useState<number | null>(null);
+  const [estimatedTotal, setEstimatedTotal] = React.useState(70); // ~35s phase1 + instant research + ~35s phase2/3
+  const [etaRemaining, setEtaRemaining] = React.useState<number | null>(null);
+
   // Start Phase 1 on mount
   React.useEffect(() => {
     if (hasStarted.current) return;
     hasStarted.current = true;
+    setStartTime(Date.now());
     runPhase1();
   }, []);
+
+  // Update estimated total when conditions are detected
+  // Research phase is now instant (database lookup), so no per-condition time
+  React.useEffect(() => {
+    if (phase1Result?.conditions) {
+      // ~35s phase1 + ~0s research (instant database lookup) + ~35s phase2/3
+      setEstimatedTotal(70);
+    }
+  }, [phase1Result?.conditions]);
+
+  // ETA countdown timer
+  React.useEffect(() => {
+    if (!startTime || currentPhase === "complete" || currentPhase === "error")
+      return;
+
+    const interval = setInterval(() => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      const remaining = Math.max(0, estimatedTotal - elapsed);
+      setEtaRemaining(Math.ceil(remaining));
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [startTime, estimatedTotal, currentPhase]);
 
   // Run Phase 1: Assessment (skin_type, conditions, root_causes)
   const runPhase1 = async () => {
@@ -206,11 +232,10 @@ export function StepAnalysis({
 
               switch (event.type) {
                 case "search_start":
-                  setCurrentSearchQuery(event.query);
                   setResearchProgress((prev) =>
                     prev.map((p) =>
                       p.condition === event.condition
-                        ? { ...p, status: "searching", query: event.query }
+                        ? { ...p, status: "searching" }
                         : p,
                     ),
                   );
@@ -268,7 +293,6 @@ export function StepAnalysis({
       console.warn("Research stream error, continuing:", err);
     }
 
-    setCurrentSearchQuery(null);
     setResearchResult(research);
     setCurrentPhase("phase2");
     runPhase2(phase1, research);
@@ -438,10 +462,7 @@ export function StepAnalysis({
       // Handle research step specially with streaming progress
       if (stepId === "research") {
         if (currentPhase === "research") {
-          // Build insight based on streaming progress
-          const searchingCondition = researchProgress.find(
-            (p) => p.status === "searching",
-          );
+          // Build insight based on streaming progress (now instant database lookup)
           const completedConditions = researchProgress.filter(
             (p) => p.status === "complete",
           );
@@ -450,14 +471,9 @@ export function StepAnalysis({
             0,
           );
 
-          let insight = "Searching for clinical studies...";
-          if (searchingCondition) {
-            insight = `Searching: ${searchingCondition.condition}`;
-            if (completedConditions.length > 0) {
-              insight += ` (${totalFound} sources found)`;
-            }
-          } else if (completedConditions.length > 0) {
-            insight = `Found ${totalFound} sources for ${completedConditions.length} condition${completedConditions.length > 1 ? "s" : ""}`;
+          let insight = "Loading evidence database...";
+          if (totalFound > 0) {
+            insight = `Found ${totalFound} peer-reviewed citations`;
           }
 
           return {
@@ -470,8 +486,8 @@ export function StepAnalysis({
             label: ANALYSIS_STEP_TITLES.research,
             status: "completed" as const,
             insight: researchResult
-              ? `Found ${researchResult.sources.length} research sources`
-              : "Research complete",
+              ? `${researchResult.sources.length} peer-reviewed citations`
+              : "Evidence loaded",
           };
         }
         return {
@@ -548,16 +564,22 @@ export function StepAnalysis({
           subtitle: "AI is examining your photos to identify conditions",
         };
       case "research": {
-        const searchingCondition = researchProgress.find(
-          (p) => p.status === "searching",
+        const completedCount = researchProgress.filter(
+          (p) => p.status === "complete",
+        ).length;
+        const totalSources = researchProgress.reduce(
+          (sum, p) => sum + p.sourcesFound,
+          0,
         );
+
+        let subtitle = "Loading evidence from curated database";
+        if (completedCount > 0 && totalSources > 0) {
+          subtitle = `Found ${totalSources} peer-reviewed citations`;
+        }
+
         return {
-          title: "Finding Research Sources...",
-          subtitle: currentSearchQuery
-            ? `Searching: "${currentSearchQuery}"`
-            : searchingCondition
-              ? `Researching ${searchingCondition.condition} treatments...`
-              : "Searching for clinical studies and evidence",
+          title: "Loading Research Evidence...",
+          subtitle,
         };
       }
       case "phase2":
@@ -617,7 +639,17 @@ export function StepAnalysis({
       {/* Progress Section with AI Insights */}
       <div className="bg-[#fafafa] rounded-lg p-6 border border-[#eaeaea]">
         <AnalysisProgress steps={analysisSteps} className="mb-6" />
-        <Progress value={progressPercent} />
+        <div className="flex items-center gap-4">
+          <Progress value={progressPercent} className="flex-1" />
+          {currentPhase !== "complete" && currentPhase !== "error" && (
+            <span className="text-sm text-[#666] whitespace-nowrap">
+              {Math.round(progressPercent)}%
+              {etaRemaining !== null && etaRemaining > 0 && (
+                <> · ~{etaRemaining}s remaining</>
+              )}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

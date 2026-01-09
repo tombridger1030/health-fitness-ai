@@ -10,7 +10,11 @@ export type ConditionName =
   | "dehydration"
   | "oiliness"
   | "dryness"
-  | "sensitivity";
+  | "sensitivity"
+  // Glass skin metrics (products can target these)
+  | "luminosity"
+  | "texture"
+  | "hydration";
 
 // Condition subtype definitions for type-based confirmation
 export type AcneType =
@@ -20,6 +24,28 @@ export type AcneType =
   | "pustules"
   | "nodules"
   | "cysts";
+
+// Acne subtype classification for treatment matching
+export type AcneSubtype = "comedonal" | "inflammatory" | "severe";
+
+export interface AcneSubtypeClassification {
+  comedonal: boolean; // blackheads, whiteheads
+  inflammatory: boolean; // papules, pustules
+  severe: boolean; // nodules, cysts → recommend dermatologist
+}
+
+export interface AcneDetails {
+  /** Specific lesion types detected in photos */
+  detectedLesions: AcneType[];
+  /** Classification by treatment mechanism */
+  classification: AcneSubtypeClassification;
+  /** Primary subtype for treatment prioritization */
+  dominantSubtype: AcneSubtype;
+  /** Confidence in lesion detection */
+  detectionConfidence: "low" | "medium" | "high";
+  /** Recommend dermatologist referral (true if severe acne detected) */
+  dermatologistReferral?: boolean;
+}
 
 export type RosaceaType =
   | "erythematotelangiectatic"
@@ -538,6 +564,8 @@ export interface Phase1Result {
   glassSkinMetrics: GlassSkinMetrics;
   /** User's stage in the glass skin journey */
   userStage: UserStage;
+  /** Acne subtype details - only present if acne detected */
+  acneDetails?: AcneDetails;
 }
 
 // Phase 2 result: treatment plan (after research)
