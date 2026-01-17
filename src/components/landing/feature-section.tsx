@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -27,29 +24,8 @@ export function FeatureSection({
   visual,
   reversed = false,
 }: FeatureSectionProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id={id} ref={sectionRef} className="py-24 md:py-32 px-6">
+    <section id={id} className="py-24 md:py-32 px-6">
       <div className="max-w-6xl mx-auto">
         <div
           className={`grid md:grid-cols-2 gap-12 md:gap-20 items-center ${
@@ -58,36 +34,22 @@ export function FeatureSection({
         >
           {/* Content */}
           <div className={reversed ? "md:col-start-2" : ""}>
-            <span
-              className={`badge mb-4 ${isVisible ? "animate-fade-up" : ""}`}
-            >
-              {title}
-            </span>
-            <h2
-              className={`text-3xl md:text-4xl font-bold tracking-tight text-[#191919] mb-4 ${
-                isVisible ? "animate-fade-up delay-100" : ""
-              }`}
-            >
+            <span className="badge mb-4">{title}</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0a0f1a] mb-4">
               {headline}
             </h2>
-            <p
-              className={`text-lg text-[#787774] mb-8 leading-relaxed ${
-                isVisible ? "animate-fade-up delay-200" : ""
-              }`}
-            >
+            <p className="text-lg text-[#64748b] mb-8 leading-relaxed">
               {description}
             </p>
 
-            <ul
-              className={`space-y-3 mb-8 ${isVisible ? "animate-fade-up delay-300" : ""}`}
-            >
+            <ul className="space-y-3 mb-8">
               {features.map((feature, index) => (
                 <li
                   key={index}
-                  className="flex items-start gap-3 text-[#37352f]"
+                  className="flex items-start gap-3 text-[#334155]"
                 >
                   <svg
-                    className="h-5 w-5 mt-0.5 text-[#37352f] flex-shrink-0"
+                    className="h-5 w-5 mt-0.5 text-[#0ea5e9] flex-shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -106,9 +68,7 @@ export function FeatureSection({
 
             <Link
               href={href}
-              className={`inline-flex items-center gap-2 text-[#37352f] font-medium hover:gap-3 transition-all ${
-                isVisible ? "animate-fade-up delay-400" : ""
-              }`}
+              className="arrow-link inline-flex items-center gap-2 text-[#334155] font-medium hover:text-[#0ea5e9] transition-colors"
             >
               {ctaText}
               <ArrowRight className="h-4 w-4" />
@@ -116,15 +76,7 @@ export function FeatureSection({
           </div>
 
           {/* Visual */}
-          <div
-            className={`${reversed ? "md:col-start-1" : ""} ${
-              isVisible
-                ? reversed
-                  ? "animate-slide-left"
-                  : "animate-slide-right"
-                : ""
-            }`}
-          >
+          <div className={reversed ? "md:col-start-1" : ""}>
             <div className="feature-visual aspect-[4/3] flex items-center justify-center p-8">
               {visual}
             </div>

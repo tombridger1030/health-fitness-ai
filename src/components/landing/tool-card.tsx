@@ -21,19 +21,19 @@ export function ToolCard({
     <Link href={href} className={`block group ${className}`}>
       <div className="glass-card-enhanced p-10 h-full">
         <div className="flex items-start justify-between mb-6">
-          <div className="icon-gradient-bg text-[#37352f]">{icon}</div>
+          <div className="icon-gradient-bg">{icon}</div>
           {badge && <span className="badge">{badge}</span>}
         </div>
-        <h3 className="text-xl font-semibold tracking-tight text-[#191919] mb-3">
+        <h3 className="text-xl font-semibold tracking-tight text-[#0a0f1a] mb-3">
           {title}
         </h3>
-        <p className="text-[#787774] text-[15px] leading-relaxed mb-8">
+        <p className="text-[#64748b] text-[15px] leading-relaxed mb-8">
           {description}
         </p>
-        <div className="flex items-center text-sm font-medium text-[#37352f] group-hover:text-[#191919] transition-colors">
+        <div className="flex items-center text-sm font-medium text-[#334155] group-hover:text-[#0ea5e9] transition-colors">
           Get Started
           <svg
-            className="ml-2 h-4 w-4 transition-all group-hover:translate-x-2"
+            className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

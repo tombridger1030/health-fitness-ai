@@ -31,7 +31,7 @@ export function SkinTypeCard({ skinType }: SkinTypeCardProps) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <p className="text-xs font-medium text-[#999] uppercase tracking-wider">
+        <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
           Skin Type
         </p>
       </CardHeader>
@@ -44,13 +44,15 @@ export function SkinTypeCard({ skinType }: SkinTypeCardProps) {
             <h3 className="text-xl font-semibold text-black capitalize mb-1">
               {skinType.type}
             </h3>
-            <p className="text-sm text-[#666] mb-3">{skinType.description}</p>
+            <p className="text-sm text-[var(--text-secondary)] mb-3">
+              {skinType.description}
+            </p>
             {skinType.characteristics.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {skinType.characteristics.map((char, idx) => (
                   <span
                     key={idx}
-                    className="text-xs px-2 py-1 bg-[#f5f5f5] text-[#666] rounded-full"
+                    className="text-xs px-2 py-1 bg-[var(--surface)] text-[var(--text-secondary)] rounded-full"
                   >
                     {char}
                   </span>

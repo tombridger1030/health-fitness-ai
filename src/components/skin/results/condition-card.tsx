@@ -58,12 +58,19 @@ function SingleCondition({ condition }: SingleConditionProps) {
               {condition.severity}
             </Badge>
           </div>
-          <p className="text-sm text-[#666] mb-2">{condition.description}</p>
+          <p className="text-sm text-[var(--text-secondary)] mb-2">
+            {condition.description}
+          </p>
           {condition.affectedAreas.length > 0 && (
             <div className="flex flex-wrap gap-1">
-              <span className="text-xs text-[#999]">Affected areas:</span>
+              <span className="text-xs text-[var(--text-muted)]">
+                Affected areas:
+              </span>
               {condition.affectedAreas.map((area, idx) => (
-                <span key={idx} className="text-xs text-[#666]">
+                <span
+                  key={idx}
+                  className="text-xs text-[var(--text-secondary)]"
+                >
                   {area}
                   {idx < condition.affectedAreas.length - 1 ? "," : ""}
                 </span>
@@ -92,7 +99,7 @@ export function ConditionCard({ conditions }: ConditionCardProps) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <p className="text-xs font-medium text-[#999] uppercase tracking-wider">
+        <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
           Detected Conditions
         </p>
       </CardHeader>

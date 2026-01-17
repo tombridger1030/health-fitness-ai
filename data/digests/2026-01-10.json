@@ -1,0 +1,81 @@
+{
+  "date": "2026-01-10",
+  "generated_at": "2026-01-10T10:00:00Z",
+  "mental_model": {
+    "id": "sample01",
+    "book": "Titan",
+    "subject": "John D. Rockefeller",
+    "situation": "Facing a price war with competitors undercutting Standard Oil",
+    "passage": "Rockefeller understood that his competitors were weaker financially. Rather than match their price cuts immediately, he absorbed the short-term losses, knowing they would bleed out before he did. He had built Standard Oil to survive years of losses if necessary.",
+    "application": "When competitors undercut on price, don't react emotionally. Calculate who can sustain the losses longer, then outlast them.",
+    "tags": [
+      "first_principles",
+      "pain_tolerance",
+      "competition",
+      "long_term_greedy"
+    ]
+  },
+  "critical": [
+    {
+      "title": "RT-3: Scaling Robot Transformers to 5B Parameters",
+      "url": "https://arxiv.org/abs/2501.00001",
+      "authors": ["Author A", "Author B", "Author C"],
+      "summary": "Scaled robot transformer to 5B parameters, demonstrating the first model capable of generalizing manipulation skills across 100+ everyday objects without task-specific fine-tuning. Uses a mixture-of-experts architecture for efficient inference on edge devices.",
+      "why_it_matters": "This is the GPT-3 moment for robotics. A single model that generalizes across objects changes the economics of robotic deployment.",
+      "score": 24,
+      "layers": ["robotics", "ai_ml"]
+    },
+    {
+      "title": "Embodied Foundation Models: Learning from Internet-Scale Video",
+      "url": "https://arxiv.org/abs/2501.00002",
+      "authors": ["Author D", "Author E"],
+      "summary": "Proposes a new pre-training methodology that learns physical intuition from 10M+ hours of human activity videos. The resulting model outperforms specialized models on 12 manipulation benchmarks.",
+      "why_it_matters": "Solves the data scarcity problem in robotics by leveraging internet-scale video data.",
+      "score": 21,
+      "layers": ["robotics", "ai_ml"]
+    }
+  ],
+  "notable": [
+    {
+      "title": "Dexterous Hand Manipulation with Tactile Sensing",
+      "url": "https://arxiv.org/abs/2501.00003",
+      "authors": ["Author F"],
+      "summary": "Novel tactile sensor array enables human-level dexterity in robotic hands for precision assembly tasks.",
+      "score": 15,
+      "layers": ["robotics", "manufacturing"]
+    },
+    {
+      "title": "Edge Inference Optimization for Mobile Robots",
+      "url": "https://arxiv.org/abs/2501.00004",
+      "authors": ["Author G"],
+      "summary": "Achieves 10x inference speedup on edge devices through dynamic model compression.",
+      "score": 12,
+      "layers": ["systems_engineering", "robotics"]
+    }
+  ],
+  "raw_feed": [
+    {
+      "title": "Improved SLAM for Indoor Robots",
+      "url": "https://arxiv.org/abs/2501.00005",
+      "score": 9,
+      "layers": ["robotics"]
+    },
+    {
+      "title": "Battery State Estimation with Neural Networks",
+      "url": "https://arxiv.org/abs/2501.00006",
+      "score": 8,
+      "layers": ["energy_power", "ai_ml"]
+    }
+  ],
+  "stats": {
+    "total_papers_fetched": 127,
+    "papers_above_threshold": 6,
+    "layers_covered": [
+      "robotics",
+      "ai_ml",
+      "manufacturing",
+      "systems_engineering",
+      "energy_power"
+    ]
+  }
+}

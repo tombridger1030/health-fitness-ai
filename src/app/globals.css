@@ -1,23 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  /* Notion-Inspired Color Palette */
-  --background: #ffffff;
-  --foreground: #191919;
-  --text-secondary: #37352f;
-  --text-muted: #787774;
+  /* Clinical/Scientific Color Palette */
+  --background: #fafbfc;
+  --background-pure: #ffffff;
+  --foreground: #0a0f1a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
 
   /* Borders & Hover */
-  --border: rgba(55, 53, 47, 0.09);
-  --border-hover: rgba(55, 53, 47, 0.16);
-  --hover-bg: rgba(55, 53, 47, 0.04);
+  --border: rgba(51, 65, 85, 0.12);
+  --border-hover: rgba(51, 65, 85, 0.24);
+  --hover-bg: rgba(51, 65, 85, 0.04);
 
-  /* Accent (kept minimal) */
-  --accent: #37352f;
+  /* Primary accent - Clinical Cyan */
+  --accent: #0ea5e9;
+  --accent-light: rgba(14, 165, 233, 0.1);
+  --accent-glow: rgba(14, 165, 233, 0.15);
 
-  /* Icon backgrounds */
-  --icon-bg: #f7f6f3;
-  --icon-bg-hover: #efeeeb;
+  /* Secondary - AI Indigo */
+  --secondary: #6366f1;
+
+  /* Success - Health Green */
+  --success: #10b981;
+
+  /* Icon backgrounds - Cool tones */
+  --icon-bg: #f1f5f9;
+  --icon-bg-hover: #e2e8f0;
+
+  /* Surface colors */
+  --surface: #f1f5f9;
 }
 
 @theme inline {
@@ -35,31 +47,55 @@ body {
 }
 
 /* ========================================
-   AWARD-WINNING DESIGN UTILITIES
+   CLINICAL DESIGN SYSTEM
    ======================================== */
 
-/* Clean Background (Notion-style) */
+/* Background with subtle dot pattern + hero glow */
 .gradient-mesh {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: var(--background);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(14, 165, 233, 0.05) 0%, transparent 60%),
+    radial-gradient(circle 1px at center, rgba(51, 65, 85, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
 }
 
-/* Clean Card (Notion-style) */
+/* Card with elevation and depth */
 .glass-card {
-  background: var(--background);
+  background: var(--background-pure);
   border: 1px solid var(--border);
   border-radius: 8px;
-  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
-  background: var(--hover-bg);
+  transform: translateY(-2px);
   border-color: var(--border-hover);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 0 0 1px var(--accent-glow);
 }
 
-/* Primary Button (Notion-style black) */
+/* Enhanced card with clinical depth */
+.glass-card-enhanced {
+  background: var(--background-pure);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-enhanced:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 0 0 1px var(--accent-glow);
+}
+
+/* Primary Button - Deep navy with precision */
 .gradient-button {
   background: var(--foreground);
   color: white;
@@ -67,40 +103,47 @@ body {
   padding: 12px 24px;
   border-radius: 8px;
   border: none;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .gradient-button:hover {
   background: var(--text-secondary);
+  box-shadow: 0 4px 12px rgba(10, 15, 26, 0.2);
 }
 
 .gradient-button:active {
-  transform: scale(0.98);
+  transform: scale(0.98) translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Badge (Notion-style) */
+/* Badge - Clinical precision with mono font */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 4px;
-  background: var(--icon-bg);
+  background: var(--surface);
   color: var(--text-secondary);
+  border: 1px solid var(--border);
 }
 
-/* Focus states */
+/* Focus states - Clinical cyan ring */
 *:focus-visible {
-  outline: 2px solid var(--foreground);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* Smooth transitions for interactive elements */
 a, button {
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ========================================
@@ -111,7 +154,7 @@ a, button {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -120,7 +163,7 @@ a, button {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.8s ease-out forwards;
+  animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* Fade in animation */
@@ -134,14 +177,14 @@ a, button {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
 /* Slide in from left */
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-60px);
+    transform: translateX(-40px);
   }
   to {
     opacity: 1;
@@ -150,14 +193,14 @@ a, button {
 }
 
 .animate-slide-left {
-  animation: slideInLeft 0.8s ease-out forwards;
+  animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* Slide in from right */
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(60px);
+    transform: translateX(40px);
   }
   to {
     opacity: 1;
@@ -166,25 +209,20 @@ a, button {
 }
 
 .animate-slide-right {
-  animation: slideInRight 0.8s ease-out forwards;
+  animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* Stagger delays for sequential animations */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-
-/* Elements waiting to animate should be invisible */
-[class*="animate-"]:not(.animate-bounce-gentle) {
-  opacity: 0;
-}
+.delay-100 { animation-delay: 75ms; }
+.delay-200 { animation-delay: 150ms; }
+.delay-300 { animation-delay: 225ms; }
+.delay-400 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 375ms; }
 
 /* Gentle bounce for scroll indicator */
 @keyframes bounceGentle {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(12px); }
+  50% { transform: translateY(10px); }
 }
 
 .animate-bounce-gentle {
@@ -193,29 +231,33 @@ a, button {
 }
 
 /* ========================================
-   NOTION-STYLE COMPONENTS
+   CLINICAL COMPONENTS
    ======================================== */
 
-/* Enhanced card with subtle hover */
-.glass-card-enhanced {
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: all 0.15s ease;
-}
-
-.glass-card-enhanced:hover {
-  background: var(--hover-bg);
-  border-color: var(--border-hover);
-}
-
-/* Sticky navigation */
+/* Sticky navigation - frosted glass */
 .nav-glass {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(250, 251, 252, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 
-/* Icon container (Notion-style light gray) */
+/* Dropdown animation */
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-animate {
+  animation: dropdownIn 0.15s ease-out forwards;
+}
+
+/* Icon container - Clinical cool tones */
 .icon-gradient-bg {
   width: 48px;
   height: 48px;
@@ -224,47 +266,60 @@ a, button {
   align-items: center;
   justify-content: center;
   background: var(--icon-bg);
-  transition: all 0.15s ease;
+  color: var(--text-secondary);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .group:hover .icon-gradient-bg {
-  background: var(--icon-bg-hover);
+  background: var(--accent-light);
+  color: var(--accent);
 }
 
 /* Secondary button style */
 .button-secondary {
-  background: var(--background);
+  background: var(--background-pure);
   border: 1px solid var(--border);
   color: var(--foreground);
   font-weight: 500;
   padding: 12px 24px;
   border-radius: 8px;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
 
 .button-secondary:hover {
-  background: var(--hover-bg);
+  background: var(--surface);
   border-color: var(--border-hover);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* Feature visual placeholder */
 .feature-visual {
-  background: var(--icon-bg);
+  background: var(--surface);
   border-radius: 8px;
   border: 1px solid var(--border);
 }
 
 /* Trust badge styling */
 .trust-badge {
-  background: var(--background);
+  background: var(--background-pure);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 32px;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .trust-badge:hover {
-  background: var(--hover-bg);
+  background: var(--surface);
+  border-color: var(--border-hover);
+}
+
+/* Arrow link hover effect */
+.arrow-link svg {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(4px);
 }

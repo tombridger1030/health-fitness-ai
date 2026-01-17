@@ -721,14 +721,7 @@ Your K-beauty layering routine structure (1-2 sentences)
 
 <PHASE3_JSON>
 {
-  "glassStrategy": {
-    "primaryFocus": "luminosity|texture|hydration",
-    "primaryScore": 1-10,
-    "secondaryFocus": "luminosity|texture|hydration",
-    "secondaryScore": 1-10,
-    "approach": "Brief description of the glass skin enhancement strategy"
-  },
-  "enhancements": [
+  "glassSkinEnhancements": [
     {
       "targetMetric": "luminosity|texture|hydration",
       "ingredient": "Active ingredient name",
@@ -737,65 +730,45 @@ Your K-beauty layering routine structure (1-2 sentences)
       "evidenceLevel": "strong|moderate|emerging"
     }
   ],
-  "products": [
+  "glassProducts": [
     {
       "name": "Full product name",
       "brand": "Brand name",
-      "category": "essence|toner|serum|moisturizer|cleanser|spf|mask|treatment",
       "price": "$XX",
       "retailer": "(use retailer from User Product Preferences for OTC, 'Pharmacy' for Rx)",
-      "purchaseLinks": [
-        {
-          "retailer": "(use retailer from User Product Preferences)",
-          "url": "https://www.(retailerDomain)/s?k=Brand+Name+Product+Name"
-        }
-      ],
+      "link": "https://www.(retailerDomain)/s?k=Brand+Name+Product+Name",
+      "keyIngredients": ["ingredient1", "ingredient2"],
+      "whyRecommended": "Specific explanation of glass skin benefits",
+      "addressesConditions": [{"condition": "luminosity", "howItHelps": "explanation"}],
+      "priorityRank": 1,
+      "isExisting": false,
       "evidenceTier": "clinically_tested|evidence_based",
       "evidenceDescription": "Why it's in this tier (study name for Tier 1, concentration for Tier 2)",
       "studyReference": "Citation if Tier 1 (optional)",
       "activeConcentration": "e.g., '15% L-Ascorbic Acid' (required for Tier 2)",
-      "targetMetrics": ["luminosity", "texture"],
-      "howItHelpsGlassSkin": "Specific explanation of glass skin benefits",
-      "keyIngredients": ["ingredient1", "ingredient2"],
-      "priorityRank": 1,
       "availability": "otc|prescription|professional",
       "prescriptionName": "generic name if Rx (e.g., 'tretinoin 0.025% cream')",
       "howToObtain": "location-specific guidance for Rx (e.g., 'Curology, Apostrophe, or dermatologist')",
       "otcAlternative": "OTC alternative for Rx products (e.g., 'Differin Gel (adapalene 0.1%)')"
     }
   ],
-  "morningRoutine": [
+  "glassMorningRoutine": [
     {
       "step": 1,
       "action": "Cleanse",
       "product": "Product name",
-      "technique": "How to apply for glass skin results (e.g., 'pat, don't rub')",
-      "layers": 1
+      "tip": "How to apply for glass skin results (e.g., 'pat, don't rub')"
     }
   ],
-  "eveningRoutine": [
+  "glassEveningRoutine": [
     {
       "step": 1,
       "action": "Oil Cleanse",
       "product": "Product name",
-      "technique": "Application technique",
-      "layers": 1
+      "tip": "Application technique"
     }
   ],
-  "weeklyTreatments": [
-    {
-      "treatment": "Treatment name",
-      "frequency": "2x per week",
-      "purpose": "What it does for glass skin"
-    }
-  ],
-  "progressTimeline": {
-    "week2": "Expected improvements at 2 weeks",
-    "week4": "Expected improvements at 4 weeks",
-    "week8": "Expected improvements at 8 weeks",
-    "week12": "Target glass skin achievement"
-  },
-  "summary": "One paragraph summary of the glass skin enhancement plan focusing on achieving translucent, luminous skin"
+  "glassSummary": "One paragraph summary of the glass skin enhancement plan focusing on achieving translucent, luminous skin"
 }
 </PHASE3_JSON>
 
@@ -1204,9 +1177,9 @@ export function extractPhase3Json(text: string): Phase3Result | null {
     }
   }
 
-  // Try to find raw JSON
+  // Try to find raw JSON - look for Phase3Result-shaped object
   const jsonMatch = text.match(
-    /\{[\s\S]*"glassStrategy"[\s\S]*"enhancements"[\s\S]*"products"[\s\S]*\}/,
+    /\{[\s\S]*"glassSkinEnhancements"[\s\S]*"glassProducts"[\s\S]*\}/,
   );
   if (jsonMatch) {
     try {
@@ -1216,6 +1189,11 @@ export function extractPhase3Json(text: string): Phase3Result | null {
     }
   }
 
+  // Log the full text for debugging when extraction fails
+  console.error(
+    "Phase 3 extraction failed. Response text:",
+    text.substring(0, 500),
+  );
   return null;
 }
 

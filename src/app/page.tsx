@@ -1,14 +1,36 @@
+import dynamic from "next/dynamic";
 import {
   GradientBackground,
   NavBar,
   HeroSection,
-  ToolShowcase,
   FeatureSection,
-  TrustBadges,
-  FinalCTA,
-  Footer,
 } from "@/components/landing";
 import { GraduationCap, Zap, Sparkles } from "lucide-react";
+
+// Lazy load below-fold components for better initial page load
+const ToolShowcase = dynamic(
+  () =>
+    import("@/components/landing/tool-showcase").then(
+      (mod) => mod.ToolShowcase,
+    ),
+  { ssr: true },
+);
+
+const TrustBadges = dynamic(
+  () =>
+    import("@/components/landing/trust-badges").then((mod) => mod.TrustBadges),
+  { ssr: true },
+);
+
+const FinalCTA = dynamic(
+  () => import("@/components/landing/final-cta").then((mod) => mod.FinalCTA),
+  { ssr: true },
+);
+
+const Footer = dynamic(
+  () => import("@/components/landing/footer").then((mod) => mod.Footer),
+  { ssr: true },
+);
 
 export default function Home() {
   return (

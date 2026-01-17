@@ -206,30 +206,37 @@ export default function AdminSkinDatabase() {
     return { ingredients, conditions, products, brands, citations };
   }, []);
 
-  // Filter products
+  // Pre-compute lowercase values for search optimization (computed once)
+  const productsWithSearchIndex = React.useMemo(
+    () =>
+      PRODUCTS.map((p) => ({
+        product: p,
+        searchIndex: [
+          p.name.toLowerCase(),
+          p.brand.toLowerCase(),
+          ...p.activeIngredients.map((ai) => ai.ingredient.toLowerCase()),
+        ].join(" "),
+      })),
+    [],
+  );
+
+  // Filter products using pre-computed search index
   const filteredProducts = React.useMemo(() => {
-    let result = PRODUCTS;
+    let result = productsWithSearchIndex;
 
     if (productSearch) {
       const search = productSearch.toLowerCase();
-      result = result.filter(
-        (p) =>
-          p.name.toLowerCase().includes(search) ||
-          p.brand.toLowerCase().includes(search) ||
-          p.activeIngredients.some((ai) =>
-            ai.ingredient.toLowerCase().includes(search),
-          ),
-      );
+      result = result.filter((p) => p.searchIndex.includes(search));
     }
 
     if (conditionFilter !== "all") {
       result = result.filter((p) =>
-        p.targetConditions.includes(conditionFilter as any),
+        p.product.targetConditions.includes(conditionFilter as any),
       );
     }
 
-    return result;
-  }, [productSearch, conditionFilter]);
+    return result.map((p) => p.product);
+  }, [productSearch, conditionFilter, productsWithSearchIndex]);
 
   // Toggle condition expansion
   const toggleCondition = (condition: string) => {

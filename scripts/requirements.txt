@@ -1,0 +1,16 @@
+# Daily Intelligence Digest Pipeline Dependencies
+
+# HTTP requests
+requests>=2.31.0
+
+# XML parsing for arXiv API
+feedparser>=6.0.10
+
+# Claude API
+anthropic>=0.40.0
+
+# Date handling
+python-dateutil>=2.8.2
+
+# Environment variables
+python-dotenv>=1.0.0

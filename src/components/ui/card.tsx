@@ -13,8 +13,9 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "bg-white border border-[#eaeaea] rounded-lg",
-          hover && "transition-colors hover:border-[#ccc] cursor-pointer",
+          "bg-white border border-[var(--border)] rounded-lg",
+          hover &&
+            "transition-colors hover:border-[var(--border-hover)] cursor-pointer",
           className,
         )}
         {...props}
@@ -52,7 +53,11 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm text-[#666]", className)} {...props} />
+  <p
+    ref={ref}
+    className={cn("text-sm text-[var(--text-secondary)]", className)}
+    {...props}
+  />
 ));
 CardDescription.displayName = "CardDescription";
 

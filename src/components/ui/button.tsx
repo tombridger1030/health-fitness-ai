@@ -28,13 +28,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             "active:scale-[0.98]",
           ],
           variant === "secondary" && [
-            "bg-white text-black border border-[#eaeaea]",
-            "hover:border-[#999] hover:shadow-sm",
+            "bg-white text-black border border-[var(--border)]",
+            "hover:border-[var(--border-hover)] hover:shadow-sm",
             "active:scale-[0.98]",
           ],
           variant === "ghost" && [
-            "bg-transparent text-[#666]",
-            "hover:bg-[#fafafa] hover:text-black",
+            "bg-transparent text-[var(--text-secondary)]",
+            "hover:bg-[var(--surface)] hover:text-black",
           ],
           className,
         )}

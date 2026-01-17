@@ -15,9 +15,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             type={type}
             className={cn(
-              "flex h-10 w-full rounded-md border border-[#eaeaea] bg-white px-3 py-2 text-sm",
-              "placeholder:text-[#999]",
-              "focus:outline-none focus:ring-2 focus:ring-[#0070f3] focus:border-transparent",
+              "flex h-10 w-full rounded-md border border-[var(--border)] bg-white px-3 py-2 text-sm",
+              "placeholder:text-[var(--text-muted)]",
+              "focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent",
               "disabled:cursor-not-allowed disabled:opacity-50",
               suffix && "pr-12",
               className,
@@ -25,7 +25,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             {...props}
           />
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[#666]">
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[var(--text-secondary)]">
             {suffix}
           </span>
         </div>
@@ -36,9 +36,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          "flex h-10 w-full rounded-md border border-[#eaeaea] bg-white px-3 py-2 text-sm",
-          "placeholder:text-[#999]",
-          "focus:outline-none focus:ring-2 focus:ring-[#0070f3] focus:border-transparent",
+          "flex h-10 w-full rounded-md border border-[var(--border)] bg-white px-3 py-2 text-sm",
+          "placeholder:text-[var(--text-muted)]",
+          "focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent",
           "disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}

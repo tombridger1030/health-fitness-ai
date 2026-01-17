@@ -213,9 +213,9 @@ function ExerciseCard({ exercise, index, researchSources }: ExerciseCardProps) {
           {exercise.justification.evidence &&
             exercise.justification.evidence.length > 0 && (
               <div className="space-y-2 mb-3">
-                {exercise.justification.evidence.map((ev, idx) => (
+                {exercise.justification.evidence.map((ev) => (
                   <EvidenceCitation
-                    key={idx}
+                    key={`${ev.sourceId}-${ev.claim.slice(0, 20)}`}
                     claim={ev.claim}
                     quote={ev.quote}
                     sourceId={ev.sourceId}
@@ -336,9 +336,9 @@ function ExerciseCard({ exercise, index, researchSources }: ExerciseCardProps) {
           </button>
           {formTipsExpanded && (
             <ul className="mt-2 space-y-1">
-              {exercise.formTips.map((tip, idx) => (
+              {exercise.formTips.map((tip) => (
                 <li
-                  key={idx}
+                  key={tip}
                   className="text-xs text-[#666] flex items-start gap-1.5"
                 >
                   <span className="text-[#0ea371]">•</span>
@@ -382,7 +382,7 @@ function WorkoutTabContent({
       <div className="space-y-3">
         {workout.exercises.map((exercise, idx) => (
           <ExerciseCard
-            key={idx}
+            key={`${exercise.name}-${exercise.targetsMuscle}`}
             exercise={exercise}
             index={idx}
             researchSources={researchSources}

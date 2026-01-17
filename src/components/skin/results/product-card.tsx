@@ -31,7 +31,7 @@ const STATUS_CONFIG: Record<
   keep: {
     label: "KEEP",
     icon: Check,
-    bg: "bg-[#0ea371]",
+    bg: "bg-emerald-500",
     text: "text-white",
   },
   upgrade: {
@@ -94,7 +94,7 @@ function SingleProduct({ product }: SingleProductProps) {
   const StatusIcon = statusConfig.icon;
 
   return (
-    <div className="p-4 rounded-lg border border-[#eaeaea] bg-[#fafafa]">
+    <div className="p-4 rounded-lg border border-[var(--border)] bg-[var(--surface)]">
       {/* Status Badge */}
       <div className="flex items-center gap-2 mb-2">
         <span
@@ -108,17 +108,17 @@ function SingleProduct({ product }: SingleProductProps) {
           {statusConfig.label}
         </span>
         {status === "keep" && (
-          <span className="text-[10px] text-[#666]">
+          <span className="text-[10px] text-[var(--text-secondary)]">
             from your current routine
           </span>
         )}
         {status === "upgrade" && product.replacesProduct && (
-          <span className="text-[10px] text-[#666]">
+          <span className="text-[10px] text-[var(--text-secondary)]">
             replaces: {product.replacesProduct}
           </span>
         )}
         {status === "new" && (
-          <span className="text-[10px] text-[#666]">
+          <span className="text-[10px] text-[var(--text-secondary)]">
             missing from your routine
           </span>
         )}
@@ -167,12 +167,12 @@ function SingleProduct({ product }: SingleProductProps) {
           <div className="flex items-center gap-2 flex-wrap">
             <h4 className="font-medium text-black">{product.name}</h4>
             {product.priorityRank && product.priorityRank <= 3 && (
-              <span className="text-[10px] px-1.5 py-0.5 bg-[#0ea371] text-white rounded font-medium">
+              <span className="text-[10px] px-1.5 py-0.5 bg-emerald-500 text-white rounded font-medium">
                 #{product.priorityRank}
               </span>
             )}
           </div>
-          <p className="text-xs text-[#999]">{product.brand}</p>
+          <p className="text-xs text-[var(--text-muted)]">{product.brand}</p>
         </div>
         <span className="text-sm font-semibold text-black whitespace-nowrap">
           {product.price}
@@ -185,7 +185,7 @@ function SingleProduct({ product }: SingleProductProps) {
           {product.addressesConditions?.map((item, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-1 text-xs px-2 py-0.5 bg-[#0ea371]/10 text-[#0ea371] rounded-full capitalize"
+              className="inline-flex items-center gap-1 text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-600 rounded-full capitalize"
             >
               <svg
                 className="h-2.5 w-2.5"
@@ -205,7 +205,9 @@ function SingleProduct({ product }: SingleProductProps) {
       )}
 
       {/* Description */}
-      <p className="text-sm text-[#666] mb-3">{product.whyRecommended}</p>
+      <p className="text-sm text-[var(--text-secondary)] mb-3">
+        {product.whyRecommended}
+      </p>
 
       {/* Key Ingredients */}
       {product.keyIngredients.length > 0 && (
@@ -213,7 +215,7 @@ function SingleProduct({ product }: SingleProductProps) {
           {product.keyIngredients.map((ingredient, idx) => (
             <span
               key={idx}
-              className="text-[11px] px-2 py-0.5 bg-white border border-[#eaeaea] text-[#666] rounded-full"
+              className="text-[11px] px-2 py-0.5 bg-white border border-[var(--border)] text-[var(--text-secondary)] rounded-full"
             >
               {ingredient}
             </span>
@@ -249,7 +251,9 @@ function SingleProduct({ product }: SingleProductProps) {
 
       {/* Fallback retailer if no links */}
       {!hasLinks && product.retailer && (
-        <p className="text-xs text-[#999]">Available at: {product.retailer}</p>
+        <p className="text-xs text-[var(--text-muted)]">
+          Available at: {product.retailer}
+        </p>
       )}
     </div>
   );
@@ -263,7 +267,7 @@ export function ProductSection({ products }: ProductSectionProps) {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <p className="text-xs font-medium text-[#999] uppercase tracking-wider">
+        <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
           Recommended Products
         </p>
       </CardHeader>

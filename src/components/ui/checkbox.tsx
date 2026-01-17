@@ -27,8 +27,8 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           />
           <div
             className={cn(
-              "h-5 w-5 rounded border border-[#eaeaea] bg-white",
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-[#0070f3] peer-focus-visible:ring-offset-2",
+              "h-5 w-5 rounded border border-[var(--border)] bg-white",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent)] peer-focus-visible:ring-offset-2",
               "peer-checked:bg-black peer-checked:border-black",
               "transition-colors cursor-pointer",
               className,
@@ -46,7 +46,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         {label && (
           <label
             htmlFor={checkboxId}
-            className="text-sm text-[#666] cursor-pointer leading-5"
+            className="text-sm text-[var(--text-secondary)] cursor-pointer leading-5"
           >
             {label}
           </label>

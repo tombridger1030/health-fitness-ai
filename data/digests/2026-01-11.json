@@ -1,0 +1,583 @@
+{
+  "date": "2026-01-11",
+  "generated_at": "2026-01-11T01:10:24.774411",
+  "mental_model": {
+    "id": "elon01",
+    "book": "Elon Musk",
+    "subject": "Elon Musk",
+    "situation": "SpaceX Falcon 1 had failed three times, company nearly bankrupt",
+    "passage": "After the third failure, Musk had enough money for one more launch. Instead of despair, he called an all-hands meeting within hours, calmly explaining what went wrong and how they would fix it. He asked everyone to commit to one more attempt. The fourth launch succeeded.",
+    "application": "In crisis, don't show despair. Channel the pain into immediate action. Your team takes emotional cues from you.",
+    "tags": [
+      "pain_tolerance",
+      "crisis",
+      "execution",
+      "recruiting"
+    ]
+  },
+  "items_by_layer": {
+    "ai_ml": [
+      {
+        "id": "arxiv_2601.02778v1",
+        "source": "arxiv",
+        "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+        "url": "https://arxiv.org/abs/2601.02778v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 32,
+        "layers": [
+          "ai_ml",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Haoyu Dong",
+            "Zhengmao He",
+            "Yang Li"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ]
+        },
+        "published_at": "2026-01-06T07:26:39Z"
+      },
+      {
+        "id": "arxiv_2601.02078v1",
+        "source": "arxiv",
+        "title": "Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",
+        "url": "https://arxiv.org/abs/2601.02078v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 29,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Chenghao Yin",
+            "Da Huang",
+            "Di Yang"
+          ],
+          "categories": [
+            "cs.RO"
+          ]
+        },
+        "published_at": "2026-01-05T12:59:39Z"
+      },
+      {
+        "id": "hf_2512.24160",
+        "source": "curated",
+        "title": "Towards Open-Vocabulary Industrial Defect Understanding with a Large-Scale Multimodal Dataset",
+        "url": "https://arxiv.org/abs/2512.24160",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 26,
+        "layers": [
+          "ai_ml",
+          "manufacturing"
+        ],
+        "metadata": {
+          "authors": [
+            {
+              "_id": "6960b1f75b7998385e639626",
+              "user": {
+                "_id": "64c4c2291d44fc06afcf0801",
+                "avatarUrl": "/avatars/bf7d7080993cd180871eb9e3842ea8ed.svg",
+                "isPro": false,
+                "fullname": "nina ni",
+                "user": "water-fountain",
+                "type": "user"
+              },
+              "name": "TsaiChing Ni",
+              "status": "claimed_verified",
+              "statusLastChangedAt": "2026-01-09T08:23:58.842Z",
+              "hidden": false
+            },
+            {
+              "_id": "6960b1f75b7998385e639627",
+              "name": "ZhenQi Chen",
+              "hidden": false
+            },
+            {
+              "_id": "6960b1f75b7998385e639628",
+              "name": "YuanFu Yang",
+              "hidden": false
+            }
+          ],
+          "arxiv_id": "2512.24160",
+          "upvotes": 0,
+          "repository": null,
+          "curation_source": "huggingface_daily"
+        },
+        "published_at": "2025-12-30T11:45:22+00:00"
+      }
+    ],
+    "robotics": [
+      {
+        "id": "arxiv_2601.02778v1",
+        "source": "arxiv",
+        "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+        "url": "https://arxiv.org/abs/2601.02778v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 32,
+        "layers": [
+          "ai_ml",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Haoyu Dong",
+            "Zhengmao He",
+            "Yang Li"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ]
+        },
+        "published_at": "2026-01-06T07:26:39Z"
+      },
+      {
+        "id": "arxiv_2601.02078v1",
+        "source": "arxiv",
+        "title": "Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",
+        "url": "https://arxiv.org/abs/2601.02078v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 29,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Chenghao Yin",
+            "Da Huang",
+            "Di Yang"
+          ],
+          "categories": [
+            "cs.RO"
+          ]
+        },
+        "published_at": "2026-01-05T12:59:39Z"
+      },
+      {
+        "id": "arxiv_2601.05243v1",
+        "source": "arxiv",
+        "title": "Generate, Transfer, Adapt: Learning Functional Dexterous Grasping from a Single Human Demonstration",
+        "url": "https://arxiv.org/abs/2601.05243v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 25,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "software_leverage",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Xingyi He",
+            "Adhitya Polavaram",
+            "Yunhao Cao"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ]
+        },
+        "published_at": "2026-01-08T18:59:30Z"
+      }
+    ],
+    "systems_engineering": [
+      {
+        "id": "arxiv_2601.02778v1",
+        "source": "arxiv",
+        "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+        "url": "https://arxiv.org/abs/2601.02778v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 32,
+        "layers": [
+          "ai_ml",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Haoyu Dong",
+            "Zhengmao He",
+            "Yang Li"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ]
+        },
+        "published_at": "2026-01-06T07:26:39Z"
+      },
+      {
+        "id": "arxiv_2601.02078v1",
+        "source": "arxiv",
+        "title": "Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",
+        "url": "https://arxiv.org/abs/2601.02078v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 29,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Chenghao Yin",
+            "Da Huang",
+            "Di Yang"
+          ],
+          "categories": [
+            "cs.RO"
+          ]
+        },
+        "published_at": "2026-01-05T12:59:39Z"
+      },
+      {
+        "id": "arxiv_2601.05243v1",
+        "source": "arxiv",
+        "title": "Generate, Transfer, Adapt: Learning Functional Dexterous Grasping from a Single Human Demonstration",
+        "url": "https://arxiv.org/abs/2601.05243v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 25,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "software_leverage",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Xingyi He",
+            "Adhitya Polavaram",
+            "Yunhao Cao"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ]
+        },
+        "published_at": "2026-01-08T18:59:30Z"
+      }
+    ],
+    "software_leverage": [
+      {
+        "id": "arxiv_2601.05243v1",
+        "source": "arxiv",
+        "title": "Generate, Transfer, Adapt: Learning Functional Dexterous Grasping from a Single Human Demonstration",
+        "url": "https://arxiv.org/abs/2601.05243v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 25,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "software_leverage",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Xingyi He",
+            "Adhitya Polavaram",
+            "Yunhao Cao"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ]
+        },
+        "published_at": "2026-01-08T18:59:30Z"
+      },
+      {
+        "id": "arxiv_2601.03782v1",
+        "source": "arxiv",
+        "title": "PointWorld: Scaling 3D World Models for In-The-Wild Robotic Manipulation",
+        "url": "https://arxiv.org/abs/2601.03782v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 24,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "software_leverage",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Wenlong Huang",
+            "Yu-Wei Chao",
+            "Arsalan Mousavian"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.CV"
+          ]
+        },
+        "published_at": "2026-01-07T10:29:12Z"
+      },
+      {
+        "id": "arxiv_2601.03178v1",
+        "source": "arxiv",
+        "title": "DiffBench Meets DiffAgent: End-to-End LLM-Driven Diffusion Acceleration Code Generation",
+        "url": "https://arxiv.org/abs/2601.03178v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 23,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "software_leverage",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Jiajun jiao",
+            "Haowei Zhu",
+            "Puyuan Yang"
+          ],
+          "categories": [
+            "cs.CV"
+          ]
+        },
+        "published_at": "2026-01-06T16:55:55Z"
+      }
+    ],
+    "energy_power": [
+      {
+        "id": "hf_2601.03111",
+        "source": "curated",
+        "title": "One Sample to Rule Them All: Extreme Data Efficiency in RL Scaling",
+        "url": "https://arxiv.org/abs/2601.03111",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 24,
+        "layers": [
+          "ai_ml",
+          "energy_power",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            {
+              "_id": "6960f974138cc47cbd764d87",
+              "name": "Yiyuan Li",
+              "hidden": false
+            },
+            {
+              "_id": "6960f974138cc47cbd764d88",
+              "name": "Zhen Huang",
+              "hidden": false
+            },
+            {
+              "_id": "6960f974138cc47cbd764d89",
+              "name": "Yanan Wu",
+              "hidden": false
+            }
+          ],
+          "arxiv_id": "2601.03111",
+          "upvotes": 0,
+          "repository": null,
+          "curation_source": "huggingface_daily",
+          "lab_boost": "openai"
+        },
+        "published_at": "2026-01-06T15:41:35+00:00"
+      },
+      {
+        "id": "arxiv_2601.03723v1",
+        "source": "arxiv",
+        "title": "ETR: Outcome-Guided Elastic Trust Regions for Policy Optimization",
+        "url": "https://arxiv.org/abs/2601.03723v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 21,
+        "layers": [
+          "ai_ml",
+          "energy_power",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Shijie Zhang",
+            "Kevin Zhang",
+            "Zheyuan Gu"
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "lab_boost": "openai"
+        },
+        "published_at": "2026-01-07T09:19:53Z"
+      },
+      {
+        "id": "arxiv_2601.03679v1",
+        "source": "arxiv",
+        "title": "Accounting for Optimal Control in the Sizing of Isolated Hybrid Renewable Energy Systems Using Imitation Learning",
+        "url": "https://arxiv.org/abs/2601.03679v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 21,
+        "layers": [
+          "ai_ml",
+          "energy_power",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Simon Halvdansson",
+            "Lucas Ferreira Bernardino",
+            "Brage Rugstad Knudsen"
+          ],
+          "categories": [
+            "eess.SY",
+            "cs.LG"
+          ]
+        },
+        "published_at": "2026-01-07T08:00:43Z"
+      }
+    ],
+    "manufacturing": [
+      {
+        "id": "arxiv_2601.02078v1",
+        "source": "arxiv",
+        "title": "Genie Sim 3.0 : A High-Fidelity Comprehensive Simulation Platform for Humanoid Robot",
+        "url": "https://arxiv.org/abs/2601.02078v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 29,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Chenghao Yin",
+            "Da Huang",
+            "Di Yang"
+          ],
+          "categories": [
+            "cs.RO"
+          ]
+        },
+        "published_at": "2026-01-05T12:59:39Z"
+      },
+      {
+        "id": "hf_2512.24160",
+        "source": "curated",
+        "title": "Towards Open-Vocabulary Industrial Defect Understanding with a Large-Scale Multimodal Dataset",
+        "url": "https://arxiv.org/abs/2512.24160",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 26,
+        "layers": [
+          "ai_ml",
+          "manufacturing"
+        ],
+        "metadata": {
+          "authors": [
+            {
+              "_id": "6960b1f75b7998385e639626",
+              "user": {
+                "_id": "64c4c2291d44fc06afcf0801",
+                "avatarUrl": "/avatars/bf7d7080993cd180871eb9e3842ea8ed.svg",
+                "isPro": false,
+                "fullname": "nina ni",
+                "user": "water-fountain",
+                "type": "user"
+              },
+              "name": "TsaiChing Ni",
+              "status": "claimed_verified",
+              "statusLastChangedAt": "2026-01-09T08:23:58.842Z",
+              "hidden": false
+            },
+            {
+              "_id": "6960b1f75b7998385e639627",
+              "name": "ZhenQi Chen",
+              "hidden": false
+            },
+            {
+              "_id": "6960b1f75b7998385e639628",
+              "name": "YuanFu Yang",
+              "hidden": false
+            }
+          ],
+          "arxiv_id": "2512.24160",
+          "upvotes": 0,
+          "repository": null,
+          "curation_source": "huggingface_daily"
+        },
+        "published_at": "2025-12-30T11:45:22+00:00"
+      },
+      {
+        "id": "arxiv_2601.05243v1",
+        "source": "arxiv",
+        "title": "Generate, Transfer, Adapt: Learning Functional Dexterous Grasping from a Single Human Demonstration",
+        "url": "https://arxiv.org/abs/2601.05243v1",
+        "summary": "",
+        "why_it_matters": null,
+        "score": 25,
+        "layers": [
+          "ai_ml",
+          "manufacturing",
+          "robotics",
+          "software_leverage",
+          "systems_engineering"
+        ],
+        "metadata": {
+          "authors": [
+            "Xingyi He",
+            "Adhitya Polavaram",
+            "Yunhao Cao"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ]
+        },
+        "published_at": "2026-01-08T18:59:30Z"
+      }
+    ]
+  },
+  "stats": {
+    "total_fetched": 515,
+    "by_source": {
+      "arxiv": 465,
+      "curated": 50
+    },
+    "layers_covered": [
+      "ai_ml",
+      "robotics",
+      "systems_engineering",
+      "software_leverage",
+      "energy_power",
+      "manufacturing"
+    ]
+  }
+}

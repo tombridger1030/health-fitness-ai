@@ -15,10 +15,10 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         className={cn(
           "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
           variant === "default" &&
-            "bg-[#fafafa] text-[#666] border border-[#eaeaea]",
-          variant === "success" && "bg-[#e6f4ed] text-[#0ea371]",
-          variant === "warning" && "bg-[#fef3cd] text-[#946800]",
-          variant === "error" && "bg-[#fee] text-[#ee0000]",
+            "bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)]",
+          variant === "success" && "bg-emerald-50 text-emerald-600",
+          variant === "warning" && "bg-amber-50 text-amber-700",
+          variant === "error" && "bg-red-50 text-red-600",
           className,
         )}
         {...props}

@@ -104,8 +104,8 @@ export function FileUpload({
         className={cn(
           "border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors",
           isDragActive
-            ? "border-[#0070f3] bg-[#f0f7ff]"
-            : "border-[#eaeaea] hover:border-[#999]",
+            ? "border-[var(--accent)] bg-sky-50"
+            : "border-[var(--border)] hover:border-[var(--border-hover)]",
           (isProcessing || value.length >= maxFiles) &&
             "opacity-50 cursor-not-allowed",
         )}
@@ -113,15 +113,19 @@ export function FileUpload({
         <input {...getInputProps()} />
         {isProcessing ? (
           <div className="flex flex-col items-center gap-2">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#eaeaea] border-t-[#0070f3]" />
-            <p className="text-sm text-[#666]">Processing...</p>
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--accent)]" />
+            <p className="text-sm text-[var(--text-secondary)]">
+              Processing...
+            </p>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2">
-            <Upload className="h-10 w-10 text-[#999]" />
+            <Upload className="h-10 w-10 text-[var(--text-muted)]" />
             <p className="text-sm text-black">{label}</p>
-            <p className="text-xs text-[#666]">{sublabel}</p>
-            <p className="text-xs text-[#999]">PNG, JPG up to {maxSizeMB}MB</p>
+            <p className="text-xs text-[var(--text-secondary)]">{sublabel}</p>
+            <p className="text-xs text-[var(--text-muted)]">
+              PNG, JPG up to {maxSizeMB}MB
+            </p>
           </div>
         )}
       </div>
@@ -134,7 +138,7 @@ export function FileUpload({
               <img
                 src={image.preview}
                 alt={`Upload ${index + 1}`}
-                className="w-full aspect-square object-cover rounded-lg border border-[#eaeaea]"
+                className="w-full aspect-square object-cover rounded-lg border border-[var(--border)]"
               />
               <button
                 onClick={() => removeImage(index)}

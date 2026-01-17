@@ -20,14 +20,14 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       <div
         ref={ref}
         className={cn(
-          "relative h-2 w-full overflow-hidden rounded-full bg-[#eaeaea]",
+          "relative h-2 w-full overflow-hidden rounded-full bg-[var(--surface)]",
           className,
         )}
         {...props}
       >
         <div
           className={cn(
-            "h-full bg-[#0070f3] transition-all duration-300",
+            "h-full bg-[var(--accent)] transition-all duration-300",
             indeterminate && "animate-progress-indeterminate",
           )}
           style={{
